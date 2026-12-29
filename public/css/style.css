@@ -246,7 +246,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* ---------- Lua de mel: a foto é o fundo, o texto passa por cima ---------- */
 .moon { position: relative; background: var(--wine); color: var(--cream); }
-.moon__bg { position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); height: calc(100svh - var(--nav-h)); }
+/* lvh = ecrã com as barras do telemóvel recolhidas, para nunca sobrar uma faixa por baixo da foto */
+.moon__bg { position: sticky; top: var(--nav-h); height: 100vh; height: 100lvh; }
 .moon__bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
 .moon__text {
   position: relative; max-width: 600px; margin: -32vh 16px 0; padding: 36px 22px; text-align: center;
