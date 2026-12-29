@@ -23,6 +23,9 @@
     .bo td { min-width: 90px; }
     .bo .erro { color: var(--red-dark); min-height: 1.5em; }
     .bo .muted { opacity: .8; }
+    .bo td.acao { min-width: 0; text-align: right; }
+    .bo .apagar { font: inherit; font-size: .85rem; cursor: pointer; padding: 4px 12px; border: 1px solid var(--wine); border-radius: 999px; background: transparent; color: var(--wine); }
+    .bo .apagar:hover { background: var(--wine); color: var(--cream); }
   </style>
 </head>
 <body class="backoffice">
@@ -46,6 +49,7 @@
         <button class="btn btn--ghost" type="button" id="sair">Sair</button>
       </div>
       <p class="muted" id="resumo"></p>
+      <p class="erro" id="aviso" role="alert"></p>
       <div id="tabelas"></div>
     </section>
   </main>
@@ -97,11 +101,36 @@
         m.forEach(function (row, i) {
           var tr = document.createElement("tr");
           row.forEach(function (c) { var el = document.createElement(i ? "td" : "th"); el.textContent = c; tr.appendChild(el); });
+          // última coluna: botão para apagar (não entra no Excel)
+          var fim = document.createElement(i ? "td" : "th");
+          if (i) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "apagar"; b.textContent = "Apagar";
+            b.addEventListener("click", function () { apagar(linhas[i - 1], b); });
+            fim.className = "acao"; fim.appendChild(b);
+          }
+          tr.appendChild(fim);
           t.appendChild(tr);
         });
         wrap.appendChild(t); cont.appendChild(wrap);
       });
       $("resumo").textContent = total + " resposta(s) no total.";
+    }
+
+    function apagar(linha, botao) {
+      var quem = linha.campos.nome || "sem nome";
+      if (!confirm("Apagar a resposta de " + quem + " (" + data(linha.criado) + ")?\nNão dá para recuperar.")) return;
+      $("aviso").textContent = "";
+      botao.disabled = true;
+      fetch("/api/apagar", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: sessionStorage.getItem("bo_pw") || $("pw").value, id: linha.id })
+      }).then(function (r) {
+        return r.json().then(function (j) { if (!r.ok) throw new Error(j.erro || "Erro"); });
+      }).then(carregar).catch(function (e) {
+        botao.disabled = false;
+        $("aviso").textContent = "Não foi possível apagar: " + e.message;
+      });
     }
 
     function carregar() {

@@ -205,8 +205,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 
 /* ---------- 29 de maio: retângulo semitransparente sobre as flores ---------- */
-.day { padding: 80px 20px; background: var(--wine) url("/img/fundo-flores-tel.webp") top center / auto 100% repeat; }
-@media (min-width: 700px) { .day { background-image: url("/img/fundo-flores.webp"); background-size: cover; } }
+.day { padding: 80px 20px; background: var(--wine) url("/img/fundo-flores-tel.webp") top center / cover no-repeat; }
+@media (min-width: 700px) { .day { background-image: url("/img/fundo-flores.webp"); } }
 .day__card {
   max-width: 640px; margin: 0 auto; padding: 44px 20px 36px; text-align: center;
   background: var(--veil); color: var(--ink); border-radius: 24px;

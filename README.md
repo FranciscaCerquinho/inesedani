@@ -28,7 +28,7 @@ Domínio próprio: Worker → **Settings → Domains & Routes → Add → Custom
 
 ## Respostas dos formulários
 
-Em `https://O-TEU-SITE/backoffice/`, com a palavra-passe, vês as respostas e descarregas um `.xlsx`. Não há notificações por email.
+Em `https://O-TEU-SITE/backoffice/`, com a palavra-passe, vês as respostas, apagas as que quiseres e descarregas um `.xlsx`. Não há notificações por email.
 
 ## Placeholders a trocar
 

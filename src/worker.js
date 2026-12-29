@@ -61,21 +61,39 @@ async function igual(a, b) {
   return crypto.subtle.timingSafeEqual(x, y);
 }
 
-async function listar(request, env) {
+// Confirma a palavra-passe do backoffice: devolve o erro, ou o corpo do pedido se estiver certa.
+async function autenticar(request, env) {
   if (!env.BACKOFFICE_PASSWORD) {
-    return json(500, { erro: "Falta configurar BACKOFFICE_PASSWORD na Cloudflare." });
+    return { erro: json(500, { erro: "Falta configurar BACKOFFICE_PASSWORD na Cloudflare." }) };
   }
-  let enviada = "";
+  let corpo = {};
   try {
-    enviada = String((await request.json()).password || "");
+    corpo = (await request.json()) || {};
   } catch (e) {}
-  if (!(await igual(enviada, env.BACKOFFICE_PASSWORD))) {
-    return json(401, { erro: "Palavra-passe errada." });
+  if (!(await igual(String(corpo.password || ""), env.BACKOFFICE_PASSWORD))) {
+    return { erro: json(401, { erro: "Palavra-passe errada." }) };
   }
+  return { corpo };
+}
+
+async function apagar(request, env) {
+  const { erro, corpo } = await autenticar(request, env);
+  if (erro) return erro;
+  if (!Number.isInteger(corpo.id)) return json(400, { erro: "Falta indicar a resposta a apagar." });
+
+  await tabela(env.DB);
+  const { meta } = await env.DB.prepare("DELETE FROM respostas WHERE id = ?").bind(corpo.id).run();
+  if (!meta.changes) return json(404, { erro: "Essa resposta já não existe." });
+  return json(200, { ok: true });
+}
+
+async function listar(request, env) {
+  const { erro } = await autenticar(request, env);
+  if (erro) return erro;
 
   await tabela(env.DB);
   const { results } = await env.DB.prepare(
-    "SELECT formulario, criado, campos FROM respostas ORDER BY criado"
+    "SELECT id, formulario, criado, campos FROM respostas ORDER BY criado"
   ).all();
 
   const formularios = {};
@@ -83,7 +101,7 @@ async function listar(request, env) {
   for (const r of results) {
     // respostas antigas ficaram guardadas com a gralha "novos"
     const nome = r.formulario === "mensagens para os novos" ? FORMULARIOS.mensagens.nome : r.formulario;
-    formularios[nome]?.push({ criado: r.criado, campos: JSON.parse(r.campos) });
+    formularios[nome]?.push({ id: r.id, criado: r.criado, campos: JSON.parse(r.campos) });
   }
   return json(200, { formularios });
 }
@@ -96,6 +114,7 @@ export default {
 
     const rota = url.pathname.slice("/api/".length);
     if (rota === "respostas") return listar(request, env);
+    if (rota === "apagar") return apagar(request, env);
     if (Object.hasOwn(FORMULARIOS, rota)) return guardar(request, env, url, FORMULARIOS[rota]);
     return json(404, { erro: "Não encontrado." });
   },
