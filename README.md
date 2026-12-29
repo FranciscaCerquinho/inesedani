@@ -24,7 +24,7 @@ npm run dev      # http://localhost:8787 (formulários e backoffice incluídos)
 4. Depois do primeiro deploy: Worker → **Settings → Variables and Secrets → Add**, tipo **Secret**, nome `BACKOFFICE_PASSWORD`.
 5. A cada `git push` para `main` a Cloudflare faz deploy automático.
 
-Domínio próprio: Worker → **Settings → Domains & Routes → Add → Custom domain**. Depois troca `O-VOSSO-DOMINIO.pt` nas meta tags `og:` (`index.html` e `obrigado.html`).
+Domínio próprio: Worker → **Settings → Domains & Routes → Add → Custom domain**. Depois troca `osnisvaocasar.com` nas meta tags `og:` (`index.html` e `obrigado.html`).
 
 ## Respostas dos formulários
 
