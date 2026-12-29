@@ -34,7 +34,7 @@ Em `https://O-TEU-SITE/backoffice/`, com a palavra-passe, vês as respostas, apa
 
 | O quê | Onde (procura o comentário `TROCAR` / o texto) |
 |---|---|
-| IBAN | `public/index.html`, `id="iban"` (o botão copia este texto sem espaços) |
+| MB WAY | `public/index.html`, `id="mbway-dani"` e `id="mbway-ines"` (o botão copia o número sem espaços) |
 | Data limite do RSVP | `public/index.html`, `[DATA LIMITE]` |
 | Link Maps da igreja | `public/index.html`, secção "29 de maio" (`href` da Igreja Paroquial de Cambra) |
 | Link Maps da Eira dos Aidos | `public/index.html`, secção "29 de maio" |

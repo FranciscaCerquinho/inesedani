@@ -34,33 +34,31 @@
     update();
   }
 
-  /* ---------- Copiar IBAN ---------- */
-  var btn = document.getElementById("copiar-iban");
-  var ibanEl = document.getElementById("iban");
+  /* ---------- Copiar número do MB WAY ---------- */
   var msg = document.getElementById("copiado");
-  if (btn && ibanEl) {
+  document.querySelectorAll("[data-copiar]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var iban = ibanEl.textContent.replace(/\s+/g, "");
+      var numero = document.getElementById(btn.dataset.copiar).textContent.replace(/\s+/g, "");
       var done = function () {
         msg.textContent = "Copiado!";
         setTimeout(function () { msg.textContent = ""; }, 2500);
       };
       var fallback = function () {
         var ta = document.createElement("textarea");
-        ta.value = iban; ta.setAttribute("readonly", "");
+        ta.value = numero; ta.setAttribute("readonly", "");
         ta.style.position = "fixed"; ta.style.opacity = "0";
         document.body.appendChild(ta); ta.select();
         try { document.execCommand("copy"); done(); }
-        catch (e) { msg.textContent = "Não foi possível copiar. Seleciona o IBAN manualmente."; }
+        catch (e) { msg.textContent = "Não foi possível copiar. Seleciona o número manualmente."; }
         document.body.removeChild(ta);
       };
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(iban).then(done, fallback);
+        navigator.clipboard.writeText(numero).then(done, fallback);
       } else {
         fallback();
       }
     });
-  }
+  });
 
   /* ---------- obrigado.html: mensagem por formulário ---------- */
   var thanks = document.getElementById("obrigado-texto");

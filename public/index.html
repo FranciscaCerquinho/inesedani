@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- impede o iPhone de transformar o IBAN num link de telefone -->
+  <!-- impede o iPhone de transformar os números do MB WAY em links de telefone -->
   <meta name="format-detection" content="telephone=no">
   <title>Inês &amp; Dani · 29 · 05 · 2027</title>
   <meta name="description" content="Os Nis vão casar! 29 de maio de 2027. Confirma a tua presença e deixa-nos uma mensagem.">
@@ -145,9 +145,18 @@
         <p>Obrigado por nos ajudarem a começar esta nova aventura juntos! </p>
 
         <div class="gift">
-        <!-- IBAN (único sítio; o botão copia este texto sem espaços) -->
-        <p class="gift__line">IBAN <span class="gift__iban" id="iban">PT50 3560 0001 9109 9706 6797 8</span></p>
-        <button class="btn btn--small btn--ghost" type="button" id="copiar-iban">Copiar IBAN</button>
+        <!-- MB WAY (único sítio; o botão copia o número sem espaços) -->
+        <p class="gift__title">MB WAY</p>
+        <div class="gift__pair">
+          <div>
+        <p class="gift__line">Dani <span class="gift__number" id="mbway-dani">913 972 763</span></p>
+        <button class="btn btn--small btn--ghost" type="button" data-copiar="mbway-dani" aria-label="Copiar o número do Dani">Copiar</button>
+          </div>
+          <div>
+        <p class="gift__line">Inês <span class="gift__number" id="mbway-ines">911 036 676</span></p>
+        <button class="btn btn--small btn--ghost" type="button" data-copiar="mbway-ines" aria-label="Copiar o número da Inês">Copiar</button>
+          </div>
+        </div>
         <p class="copy-msg" id="copiado" role="status" aria-live="polite"></p>
       </div>
       </div>
