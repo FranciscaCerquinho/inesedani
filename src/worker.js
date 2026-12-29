@@ -10,7 +10,7 @@ const FORMULARIOS = {
     obrigatorios: ["nome", "presenca"],
   },
   mensagens: {
-    nome: "mensagens para os novos",
+    nome: "mensagens para os noivos",
     volta: "mensagem",
     campos: ["nome", "mensagem"],
     obrigatorios: ["nome", "mensagem"],
@@ -81,7 +81,9 @@ async function listar(request, env) {
   const formularios = {};
   for (const f of Object.values(FORMULARIOS)) formularios[f.nome] = [];
   for (const r of results) {
-    formularios[r.formulario]?.push({ criado: r.criado, campos: JSON.parse(r.campos) });
+    // respostas antigas ficaram guardadas com a gralha "novos"
+    const nome = r.formulario === "mensagens para os novos" ? FORMULARIOS.mensagens.nome : r.formulario;
+    formularios[nome]?.push({ criado: r.criado, campos: JSON.parse(r.campos) });
   }
   return json(200, { formularios });
 }
