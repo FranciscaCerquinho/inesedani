@@ -11,8 +11,8 @@
   --cream: #fbf5e8;
   --paper: #fffdf7;
   --ink: #3b2a2a;
-  --veil: rgba(251, 245, 232, .84);        /* retângulos sobre fundos */
-  --wine-veil: rgba(87, 24, 36, .86);  /* quase opaco, para ter a mesma cor sobre qualquer fundo */
+  --veil: rgba(251, 245, 232, .68);        /* retângulos sobre fundos */
+  --wine-veil: rgba(118, 34, 49, .68);  /* o mesmo bordô do menu e do rodapé, transparente */
 
   --font-title: "Gilda Display", "Bodoni 72", Georgia, serif;
   --font-caps: "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -108,7 +108,6 @@ a { color: var(--wine); }
   .hero__title { font-size: clamp(5rem, 10vw, 9rem); }
   .hero .arch { align-self: flex-end; width: auto; height: calc(100svh - var(--nav-h) - 40px); min-height: 500px; max-width: 48%; }
 }
-.stripes { height: 40px; background: url("/img/riscas.webp") repeat-x center top / auto 160px; }
 
 /* ---------- Secções ---------- */
 .section { padding: 80px 20px; }
@@ -206,11 +205,11 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 
 /* ---------- 29 de maio: retângulo semitransparente sobre as flores ---------- */
-.day { padding: 80px 20px; background: var(--wine) url("/img/flores.webp") top center / auto 100% repeat; }
-@media (min-width: 700px) { .day { background-size: cover; } }
+.day { padding: 80px 20px; background: var(--wine) url("/img/fundo-flores-tel.webp") top center / auto 100% repeat; }
+@media (min-width: 700px) { .day { background-image: url("/img/fundo-flores.webp"); background-size: cover; } }
 .day__card {
   max-width: 640px; margin: 0 auto; padding: 44px 20px 36px; text-align: center;
-  background: rgba(251, 245, 232, .8); color: var(--ink); border-radius: 24px;
+  background: var(--veil); color: var(--ink); border-radius: 24px;
 }
 .day__weekday { margin: 0; color: var(--wine); font: 500 .65rem "Montserrat", sans-serif; letter-spacing: .4em; text-transform: uppercase; }
 .day__title { margin: 8px 0 30px; color: var(--wine); font: 400 2.5rem/1.15 var(--font-title); }
@@ -268,11 +267,12 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .copy-msg { min-height: 1.6em; margin: 6px 0 0; font-family: var(--font-caps); font-size: .95rem; }
 
 /* ---------- Mensagem: última secção, sobre os pássaros ---------- */
-.message { padding: 64px 16px; background: url("/img/fundopassaros.png") center top / cover; color: var(--cream); }
+.message { padding: 64px 16px; background: url("/img/fundo-passaros-tel.webp") center top / cover; color: var(--cream); }
+@media (min-width: 700px) { .message { background-image: url("/img/fundo-passaros.webp"); } }
 .message .arch { width: min(100%, 360px); margin: 0 auto 28px; }
 .message__box { max-width: 480px; margin: 0 auto; padding: 32px 22px; background: var(--wine-veil); border-radius: 24px; }
 #mensagem .field label, #mensagem .req { color: var(--cream); }
-#mensagem input[type="text"], #mensagem textarea { color: var(--cream); background: rgba(87, 24, 36, .45); border-color: var(--cream); }
+#mensagem input[type="text"], #mensagem textarea { color: var(--cream); background: rgba(118, 34, 49, .4); border-color: var(--cream); }
 #mensagem .btn { background: var(--cream); border-color: var(--cream); color: var(--wine-dark); }
 #mensagem .btn:hover { background: var(--yellow); border-color: var(--yellow); }
 @media (min-width: 860px) {
@@ -296,8 +296,11 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Página de agradecimento ---------- */
-.thanks { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; padding: 32px 20px; text-align: center; }
-.thanks .arch { width: min(220px, 56vw); margin: 0 auto 20px; background: var(--paper); }
+.thanks { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; padding: 32px 20px; text-align: center; background: var(--wine) url("/img/fundo-flores-tel.webp") center / cover; }
+@media (min-width: 700px) { .thanks { background-image: url("/img/fundo-flores.webp"); } }
+.thanks .panel { padding: 32px 22px; }
+.thanks .arch { width: min(220px, 56vw); margin: 0 auto 20px; }
+.thanks .section__title { color: var(--wine); }
 .thanks p { margin: 0 0 26px; }
 
 /* O JS esconde campos com o atributo hidden; sem JS ficam visíveis */
