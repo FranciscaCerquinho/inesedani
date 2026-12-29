@@ -347,5 +347,6 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .legenda__cor { width: 22px; height: 14px; border-radius: 4px; }
 .legenda__cor--parque { background: #eadbd6; border: 2px solid var(--wine); }
 .legenda__cor--pe { height: 0; border-top: 4px dotted var(--wine); border-radius: 0; }
+.legenda__cor--corte { background: repeating-linear-gradient(45deg, #bf4438 0 3px, var(--paper) 3px 6px); border: 1px solid #bf4438; }
 .chegar__acao { margin: 0; }
 .chegar__acao .btn { padding-inline: 20px; font-size: .75rem; }
