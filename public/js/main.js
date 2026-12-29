@@ -22,7 +22,7 @@
   }
 
   /* ---------- RSVP: campos condicionais ---------- */
-  /* Existem sempre no HTML (a Netlify precisa deles); aqui só os escondemos. */
+  /* Existem sempre no HTML; aqui só os escondemos. */
   var extra = document.getElementById("campos-sim");
   var radios = document.querySelectorAll('input[name="presenca"]');
   if (extra && radios.length) {

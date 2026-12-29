@@ -1,79 +1,47 @@
 # Site de casamento · Inês & Dani
 
-Site estático de uma página (HTML + CSS + JS simples), pensado para a **Netlify** com **Netlify Forms**.
+Site de uma página (HTML + CSS + JS simples), alojado na **Cloudflare Workers**, com as respostas guardadas numa base de dados **D1**.
 
 ```
-index.html      página principal
-obrigado.html   página de agradecimento depois de submeter
-css/style.css   estilos
-js/main.js      menu, campos condicionais do RSVP, copiar IBAN
-img/            favicon e imagens
-netlify.toml    configuração da Netlify
+public/          o que é publicado (index, obrigado, backoffice, css, js, img)
+src/worker.js    recebe os formulários e serve o backoffice
+wrangler.jsonc   configuração da Cloudflare
 ```
 
 ## Ver o site localmente
 
 ```bash
-python3 -m http.server 8000      # depois abre http://localhost:8000
-# ou, para testar também os formulários da Netlify:
-npx netlify-cli dev
+npm install
+echo 'BACKOFFICE_PASSWORD=teste' > .dev.vars
+npm run dev      # http://localhost:8787 (formulários e backoffice incluídos)
 ```
 
-Abre sempre através de um servidor local (não faças duplo clique no `index.html`), porque os caminhos são absolutos (`/css/style.css`).
+## Deploy (GitHub → Cloudflare)
 
-## Deploy (GitHub → Netlify)
+1. Envia o código para o GitHub.
+2. Cloudflare → **Workers & Pages → Create → Import a repository** e escolhe `inesedani`. O nome do Worker tem de ser `inesedani`.
+3. Sem comando de build; o comando de deploy é `npx wrangler deploy`.
+4. Depois do primeiro deploy: Worker → **Settings → Variables and Secrets → Add**, tipo **Secret**, nome `BACKOFFICE_PASSWORD`.
+5. A cada `git push` para `main` a Cloudflare faz deploy automático.
 
-1. Cria um repositório no GitHub e envia o código (`git add . && git commit -m "site" && git push`).
-2. Na Netlify: **Add new site → Import an existing project → GitHub** e escolhe o repositório.
-3. Não precisas de comando de build; a pasta de publicação é a raiz (`.`), já definida no `netlify.toml`.
-4. A cada `git push` a Netlify faz deploy automático.
-5. Em **Site configuration → Forms**, confirma que os formulários `confirmacoes` e `mensagens para os novos` foram detetados após o primeiro deploy.
-
-## Domínio próprio
-
-Netlify → **Domain management → Add a domain** → introduz o domínio. Depois:
-- ou usas os nameservers da Netlify (mais simples), ou
-- crias no teu registador um registo `CNAME` (subdomínio, ex.: `www`) para `o-teu-site.netlify.app`, ou um registo `A` para o IP indicado pela Netlify.
-
-O HTTPS (Let's Encrypt) é ativado automaticamente. Depois troca `O-VOSSO-DOMINIO.pt` nas meta tags `og:` do `index.html`.
+Domínio próprio: Worker → **Settings → Domains & Routes → Add → Custom domain**. Depois troca `O-VOSSO-DOMINIO.pt` nas meta tags `og:` (`index.html` e `obrigado.html`).
 
 ## Respostas dos formulários
 
-- Netlify → o teu site → **Forms** → escolhe o formulário → vês cada submissão.
-- **Export to CSV** (botão no topo da lista) e abre no Excel. As colunas são: `nome`, `presenca`, `num_pessoas`, `alergias`, `observacoes` (RSVP) e `nome`, `mensagem` (mensagens).
-
-## Backoffice (descarregar respostas em Excel)
-
-Em `https://O-TEU-SITE/backoffice/` há uma página protegida por palavra-passe que lista as respostas e descarrega um ficheiro `.xlsx` (uma folha por formulário, **só com as colunas que têm respostas preenchidas**). A página não está ligada no menu e tem `noindex`.
-
-Para funcionar, configura em Netlify → **Site configuration → Environment variables**:
-
-| Variável | O que é |
-|---|---|
-| `BACKOFFICE_PASSWORD` | a palavra-passe que escolheres para entrar no backoffice |
-| `NETLIFY_API_TOKEN` | token pessoal: Netlify → o teu avatar → **User settings → Applications → Personal access tokens → New access token** |
-| `SITE_ID` | normalmente já existe; se der erro, copia o **Project ID** de *Site configuration → General* |
-
-Depois faz um novo deploy (**Deploys → Trigger deploy**). A função que lê as respostas está em `netlify/functions/respostas.js`.
-
-## Notificações por email
-
-Netlify → **Site configuration → Notifications → Form submission notifications → Add notification → Email notification**. Escolhe o formulário (ou "Any form") e o email. Podes adicionar vários destinatários.
+Em `https://O-TEU-SITE/backoffice/`, com a palavra-passe, vês as respostas e descarregas um `.xlsx`. Não há notificações por email.
 
 ## Placeholders a trocar
 
 | O quê | Onde (procura o comentário `TROCAR` / o texto) |
 |---|---|
-| IBAN | `index.html`, `id="iban"` (o botão copia este texto sem espaços) |
-| Data limite do RSVP | `index.html`, `[DATA LIMITE]` |
-| Link Maps da igreja | `index.html`, secção hero (`href` da Igreja Paroquial de Cambra) |
-| Link Maps da Eira dos Aidos | `index.html`, secção hero |
-| Domínio na pré-visualização | `index.html`, meta tags `og:image` e `og:url` |
+| IBAN | `public/index.html`, `id="iban"` (o botão copia este texto sem espaços) |
+| Data limite do RSVP | `public/index.html`, `[DATA LIMITE]` |
+| Link Maps da igreja | `public/index.html`, secção "29 de maio" (`href` da Igreja Paroquial de Cambra) |
+| Link Maps da Eira dos Aidos | `public/index.html`, secção "29 de maio" |
+| Domínio na pré-visualização | `public/index.html`, meta tags `og:image` e `og:url` |
 | Imagem de pré-visualização (já está) | `img/og.jpg` (1200×630). O WhatsApp só a mostra se o `og:image` apontar para o domínio real |
-| Ilustração do casal (já está) | `img/casal.svg` (vetorial, nítida em qualquer tamanho; fundo transparente). Para trocar, substitui o ficheiro |
+| Foto do casal | põe a foto em `public/img/` e muda o `src` dentro de `<div class="arch">` |
 
 ## Notas
 
-- O site tem `noindex, nofollow` (meta tag e cabeçalho `X-Robots-Tag`) para não aparecer no Google.
-- Os campos "Sim" do RSVP existem sempre no HTML (a Netlify precisa deles); o JS só os esconde quando não é "Sim". Sem JS aparecem sempre.
-- Se alterares o nome de um formulário ou campo, faz novo deploy para a Netlify o voltar a detetar.
+- O site tem `noindex, nofollow` (meta tag e `public/_headers`) para não aparecer no Google.
