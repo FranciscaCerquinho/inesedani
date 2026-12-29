@@ -40,7 +40,7 @@ Em `https://O-TEU-SITE/backoffice/`, com a palavra-passe, vês as respostas e de
 | Link Maps da Eira dos Aidos | `public/index.html`, secção "29 de maio" |
 | Domínio na pré-visualização | `public/index.html`, meta tags `og:image` e `og:url` |
 | Imagem de pré-visualização (já está) | `img/og.jpg` (1200×630). O WhatsApp só a mostra se o `og:image` apontar para o domínio real |
-| Foto do casal | põe a foto em `public/img/` e muda o `src` dentro de `<div class="arch">` |
+| Fotos | em `public/img/fotos/` (versões leves em `.webp`); para trocar, substitui o ficheiro com o mesmo nome |
 
 ## Notas
 
