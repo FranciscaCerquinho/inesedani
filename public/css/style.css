@@ -188,7 +188,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .story__inner { max-width: 560px; margin: 0 auto; padding: 24px 22px 28px; color: var(--wine); }
 .story__photo { display: block; width: 58%; max-width: 240px; height: auto; margin: 0 0 20px; }
 /* caixa atrás da foto e do texto: clara o suficiente para ler, deixando ver as riscas */
-.story .veil { background: rgba(251, 245, 232, .66); }
+.story .veil, #confirmar .veil { background: rgba(251, 245, 232, .48); }
 .story__title {
   margin: 0 0 20px; font: 400 clamp(3.2rem, 15vw, 5rem)/.98 "Bebas Neue", Impact, sans-serif;
   text-transform: uppercase;
