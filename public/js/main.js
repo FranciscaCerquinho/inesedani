@@ -34,7 +34,7 @@
     update();
   }
 
-  /* ---------- Copiar número do MB WAY ---------- */
+  /* ---------- Copiar IBAN ---------- */
   var msg = document.getElementById("copiado");
   document.querySelectorAll("[data-copiar]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -49,7 +49,7 @@
         ta.style.position = "fixed"; ta.style.opacity = "0";
         document.body.appendChild(ta); ta.select();
         try { document.execCommand("copy"); done(); }
-        catch (e) { msg.textContent = "Não foi possível copiar. Seleciona o número manualmente."; }
+        catch (e) { msg.textContent = "Não foi possível copiar. Seleciona o IBAN manualmente."; }
         document.body.removeChild(ta);
       };
       if (navigator.clipboard && window.isSecureContext) {
