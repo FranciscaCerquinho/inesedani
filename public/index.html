@@ -125,13 +125,13 @@
           </div>
         </fieldset>
 
-        <!-- Só aparece com "Sim"; sem JS fica sempre visível -->
-        <div id="campos-sim" class="field">
-          <label for="rsvp-num">Número de pessoas, incluindo o próprio</label>
-          <input type="number" id="rsvp-num" name="num_pessoas" min="1" max="10" inputmode="numeric">
+        <!-- Só aparece com "Sim": o main.js cria um campo de nome por cada pessoa acrescentada -->
+        <div id="campos-sim" class="pessoas">
+          <div id="nomes-extra" class="nomes"></div>
+          <button class="btn btn--ghost" type="button" id="add-pessoa">+ Adicionar pessoa</button>
         </div>
 
-        <div class="field">
+        <div id="campo-alergias" class="field">
           <label for="rsvp-alergias">Alergias ou restrições alimentares</label>
           <textarea id="rsvp-alergias" name="alergias" placeholder="ex.: vegetariano, sem glúten, alergia a marisco…"></textarea>
         </div>

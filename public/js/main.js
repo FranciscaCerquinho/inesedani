@@ -26,9 +26,43 @@
   var extra = document.getElementById("campos-sim");
   var radios = document.querySelectorAll('input[name="presenca"]');
   if (extra && radios.length) {
+    var nomes = document.getElementById("nomes-extra");
+    var mais = document.getElementById("add-pessoa");
+    var alergias = document.getElementById("campo-alergias");
+    var MAX_EXTRA = 9; /* 10 pessoas com quem preenche */
+
+    var renumerar = function () {
+      Array.prototype.forEach.call(nomes.children, function (campo, i) {
+        var label = campo.querySelector("label");
+        var input = campo.querySelector("input");
+        input.id = label.htmlFor = "rsvp-nome-" + (i + 2);
+        label.firstChild.textContent = "Nome completo da " + (i + 2) + "ª pessoa ";
+        campo.querySelector("button").setAttribute("aria-label", "Remover a " + (i + 2) + "ª pessoa");
+      });
+      mais.hidden = nomes.children.length >= MAX_EXTRA;
+    };
+
+    mais.addEventListener("click", function () {
+      var campo = document.createElement("div");
+      campo.className = "field";
+      campo.innerHTML = '<label> <span class="req" aria-hidden="true">*</span></label>' +
+        '<div class="pessoa"><input type="text" name="acompanhante" required>' +
+        '<button type="button" class="pessoa__remover">×</button></div>';
+      campo.querySelector("button").addEventListener("click", function () {
+        campo.remove(); renumerar(); mais.focus();
+      });
+      nomes.appendChild(campo);
+      renumerar();
+      campo.querySelector("input").focus();
+    });
+
     var update = function () {
-      var sim = document.querySelector('input[name="presenca"]:checked');
-      extra.hidden = !(sim && sim.value === "Sim");
+      var escolha = document.querySelector('input[name="presenca"]:checked');
+      var sim = !!escolha && escolha.value === "Sim";
+      extra.hidden = alergias.hidden = !sim;
+      /* desativados não são enviados nem obrigam a preencher */
+      extra.querySelectorAll("input").forEach(function (i) { i.disabled = !sim; });
+      alergias.querySelector("textarea").disabled = !sim;
     };
     radios.forEach(function (r) { r.addEventListener("change", update); });
     update();

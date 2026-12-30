@@ -6,7 +6,7 @@ const FORMULARIOS = {
   confirmacoes: {
     nome: "confirmacoes",
     volta: "rsvp",
-    campos: ["nome", "presenca", "num_pessoas", "alergias", "observacoes"],
+    campos: ["nome", "presenca", "num_pessoas", "acompanhantes", "alergias", "observacoes"],
     obrigatorios: ["nome", "presenca"],
   },
   mensagens: {
@@ -40,13 +40,27 @@ async function guardar(request, env, url, form) {
 
   const campos = {};
   for (const k of form.campos) {
-    const v = String(dados.get(k) || "").trim().slice(0, 3000);
+    // "acompanhantes" junta os vários campos "acompanhante" (um por pessoa)
+    const bruto =
+      k === "acompanhantes"
+        ? dados.getAll("acompanhante").map((n) => String(n).trim()).filter(Boolean).join(", ")
+        : String(dados.get(k) || "");
+    const v = bruto.trim().slice(0, 3000);
     if (v) campos[k] = v;
   }
   if (form.obrigatorios.some((k) => !campos[k])) {
     return new Response("Faltam campos obrigatórios.", { status: 400 });
   }
-  if (campos.presenca !== "Sim") delete campos.num_pessoas;
+  if (form.volta === "rsvp") {
+    if (campos.presenca === "Sim") {
+      // o total conta com quem preenche
+      campos.num_pessoas = String(1 + dados.getAll("acompanhante").filter((n) => String(n).trim()).length);
+    } else {
+      delete campos.num_pessoas;
+      delete campos.acompanhantes;
+      delete campos.alergias;
+    }
+  }
 
   await tabela(env.DB);
   await env.DB.prepare("INSERT INTO respostas (formulario, criado, campos) VALUES (?, ?, ?)")

@@ -239,6 +239,15 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 #confirmar .section__title { color: var(--wine); font-size: 2.3rem; margin-bottom: 8px; }
 .deadline { text-align: center; font: 400 1rem var(--font-title); color: var(--wine); margin: 0 0 28px; }
 #confirmar .form { row-gap: 18px; column-gap: 20px; }
+.pessoas, .nomes { display: grid; gap: 18px 20px; }
+.nomes:empty { display: none; }
+#confirmar .pessoas > .btn { justify-self: start; background: transparent; color: var(--wine); border: 1px solid var(--wine); }
+#confirmar .pessoas > .btn:hover { background: var(--wine); color: var(--cream); }
+.pessoa { display: flex; gap: 8px; align-items: center; }
+.pessoa input { flex: 1; min-width: 0; }
+.pessoa__remover { flex: none; width: 40px; height: 40px; font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--wine); background: transparent; border: 1px solid var(--wine); border-radius: 50%; }
+.pessoa__remover:hover { background: var(--wine); color: var(--cream); }
+@media (min-width: 700px) { .nomes { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 760px) {
   #confirmar .panel { padding: 40px 48px; max-width: 760px; }
   #confirmar .form { grid-template-columns: 1fr 1fr; align-items: start; }
