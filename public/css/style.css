@@ -214,14 +214,14 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   max-width: 780px; margin: 0 auto; padding: 44px 20px 36px; text-align: center;
   background: var(--veil); color: var(--ink); border-radius: 24px;
 }
-.day__weekday { margin: 0; color: var(--wine); font: 500 .65rem "Montserrat", sans-serif; letter-spacing: .4em; text-transform: uppercase; }
-.day__title { margin: 8px 0 30px; color: var(--wine); font: 400 2.5rem/1.15 var(--font-title); }
+.day__weekday { margin: 0; color: var(--wine); font: 700 .65rem "Montserrat", sans-serif; letter-spacing: .4em; text-transform: uppercase; }
+.day__title { margin: 8px 0 30px; color: var(--wine); font: 500 2.3rem/1.2 "Montserrat", sans-serif; }
 .program { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; }
 .program li { display: flex; flex-direction: column; align-items: center; padding: 0 8px; }
 .program li + li { border-left: 1px solid var(--wine); }
 .program__time, .program__name--big { color: var(--wine); font-family: "Bebas Neue", Impact, sans-serif; }
 .program__time { margin: 0; font-size: 3.6rem; line-height: 1.1; letter-spacing: .03em; }
-.program__name { margin: 0; font: 500 .66rem/1.6 "Montserrat", sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+.program__name { margin: 0; color: var(--wine); font: 700 .66rem/1.6 "Montserrat", sans-serif; letter-spacing: .22em; text-transform: uppercase; }
 .program__name--big { font: 400 2rem/1.2 "Bebas Neue", Impact, sans-serif; letter-spacing: .08em; padding-top: 8px; }
 /* botões de localização: sempre à mesma altura e do mesmo tamanho */
 .place-link {
@@ -237,7 +237,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* ---------- Confirmar presença ---------- */
 #confirmar .panel { max-width: 640px; padding: 36px 24px; }
 #confirmar .section__title { color: var(--wine); font-size: 2.3rem; margin-bottom: 8px; }
-.deadline { text-align: center; font: 400 1rem var(--font-title); color: var(--wine); margin: 0 0 28px; }
+#confirmar .section__title { font: 500 clamp(1.8rem, 7vw, 2.8rem)/1.2 "Montserrat", sans-serif; text-wrap: balance; }
+.deadline { text-align: center; font: 400 .9rem/1.7 "Montserrat", sans-serif; color: var(--wine); margin: 0 0 28px; }
 #confirmar .form { row-gap: 18px; column-gap: 20px; }
 .pessoas, .nomes { display: grid; gap: 18px 20px; }
 .nomes:empty { display: none; }
@@ -325,8 +326,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* ---------- Como chegar: mapa no estilo do site ---------- */
 /* o mapa continua na mesma caixa do dia */
 .chegar { margin-top: 60px; color: var(--wine); }
-.chegar .day__title { margin: 0 0 8px; font-size: clamp(1.6rem, 7vw, 2.5rem); }
-.chegar__intro { max-width: 460px; margin: 0 auto 16px; text-wrap: balance; font-size: .85rem; }
+.chegar .day__title { margin: 0 0 8px; font-size: clamp(1.4rem, 6vw, 2.1rem); text-wrap: balance; }
+.chegar__intro { max-width: 460px; margin: 0 auto 16px; text-wrap: balance; font: 400 .82rem/1.7 "Montserrat", sans-serif; }
 @media (min-width: 700px) { .chegar__intro { max-width: none; white-space: nowrap; } }
 .mapa { width: 100%; max-width: clamp(320px, calc((100vh - 370px) * 1.78), 520px); margin: 0 auto; border: 1px solid var(--olive); border-radius: 24px; overflow: hidden; }
 .mapa__svg { display: block; width: 100%; height: auto; }
