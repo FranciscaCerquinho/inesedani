@@ -237,7 +237,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* ---------- Confirmar presença ---------- */
 #confirmar .panel { max-width: 640px; padding: 36px 24px; }
 #confirmar .section__title { color: var(--wine); font-size: 2.3rem; margin-bottom: 8px; }
-#confirmar .section__title { font: 500 clamp(1.8rem, 7vw, 2.8rem)/1.2 "Montserrat", sans-serif; text-wrap: balance; }
+#confirmar .section__title, #mensagem .section__title { font: 500 clamp(1.8rem, 7vw, 2.8rem)/1.2 "Montserrat", sans-serif; text-wrap: balance; }
 .deadline { text-align: center; font: 400 .9rem/1.7 "Montserrat", sans-serif; color: var(--wine); margin: 0 0 28px; }
 #confirmar .form { row-gap: 18px; column-gap: 20px; }
 .pessoas, .nomes { display: grid; gap: 18px 20px; }
